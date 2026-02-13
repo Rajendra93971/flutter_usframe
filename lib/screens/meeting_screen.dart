@@ -21,7 +21,7 @@ class _MeetingScreenState extends State<MeetingScreen> {
   bool micOn = true;
   bool videoOn = true;
   bool speakerOn = false;
-
+bool showVolumePanel = false;
   bool selfView = false;
   bool debugMode = false;
   bool expandVideo = false;
@@ -30,7 +30,59 @@ class _MeetingScreenState extends State<MeetingScreen> {
   Duration callDuration = Duration.zero;
   Timer? timer;
 
-  double appVolume = 50;
+  double appVolume = 0;
+
+
+  Widget _volumePanel() {
+  return Material(
+    color: Colors.transparent,
+    child: Container(
+      width: 60,
+      height: 220,
+      padding: const EdgeInsets.symmetric(vertical: 12),
+      decoration: BoxDecoration(
+        color: Colors.black.withOpacity(0.75),
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Column(
+        children: [
+          Icon(
+            Icons.volume_up,
+            color: Colors.white,
+            size: 20,
+          ),
+
+          const SizedBox(height: 10),
+
+          Expanded(
+            child: RotatedBox(
+              quarterTurns: -1,
+              child: Slider(
+                value: appVolume,
+                min: 0,
+                max: 100,
+                activeColor: Colors.white,
+                inactiveColor: Colors.white24,
+                onChanged: (v) {
+                  setState(() => appVolume = v);
+                },
+              ),
+            ),
+          ),
+
+          Text(
+            appVolume.round().toString(),
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 12,
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
 
   @override
   void initState() {
@@ -86,28 +138,28 @@ class _MeetingScreenState extends State<MeetingScreen> {
     );
   }
 
-  void _openSpeakerControl() {
-    showModalBottomSheet(
-      context: context,
-      builder: (_) => Padding(
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Text("App Volume", style: TextStyle(fontSize: 18)),
-            Slider(
-              value: appVolume,
-              min: 0,
-              max: 100,
-              onChanged: (v) {
-                setState(() => appVolume = v);
-              },
-            ),
-          ],
-        ),
-      ),
-    );
-  }
+  // void _openSpeakerControl() {
+  //   showModalBottomSheet(
+  //     context: context,
+  //     builder: (_) => Padding(
+  //       padding: const EdgeInsets.all(20),
+  //       child: Column(
+  //         mainAxisSize: MainAxisSize.min,
+  //         children: [
+  //           const Text("App Volume", style: TextStyle(fontSize: 18)),
+  //           Slider(
+  //             value: appVolume,
+  //             min: 0,
+  //             max: 100,
+  //             onChanged: (v) {
+  //               setState(() => appVolume = v);
+  //             },
+  //           ),
+  //         ],
+  //       ),
+  //     ),
+  //   );
+  // }
 
   @override
   Widget build(BuildContext context) {
@@ -158,7 +210,7 @@ class _MeetingScreenState extends State<MeetingScreen> {
                     ],
                   ),
                   const SizedBox(height: 30),
-                 
+
                   /// LINK + QR ROW
                   Row(
                     children: [
@@ -200,7 +252,6 @@ class _MeetingScreenState extends State<MeetingScreen> {
                                   );
                                 },
                               ),
-
                             ],
                           ),
                         ),
@@ -224,6 +275,7 @@ class _MeetingScreenState extends State<MeetingScreen> {
                   ),
 
                   const SizedBox(height: 28),
+
                   /// VIDEO AREA
                   Expanded(
                     child: Stack(
@@ -269,8 +321,8 @@ class _MeetingScreenState extends State<MeetingScreen> {
                             borderRadius: BorderRadius.circular(12),
                             child: Image.asset(
                               'assets/self.png',
-                              width: 165,
-                              height: 155,
+                              width: 155,
+                              height: 145,
                               fit: BoxFit.cover,
                             ),
                           ),
@@ -296,7 +348,10 @@ class _MeetingScreenState extends State<MeetingScreen> {
 
                   /// FOOTER CONTROLS
                   Container(
-                    padding: const EdgeInsets.all(10),
+                    width: double.infinity,
+                    margin: EdgeInsets.zero,
+                    // padding: const EdgeInsets.all(10),
+                    padding: const EdgeInsets.fromLTRB(10, 10, 10, 0),
                     decoration: BoxDecoration(
                       color: lightCard,
                       borderRadius: BorderRadius.circular(16),
@@ -312,7 +367,7 @@ class _MeetingScreenState extends State<MeetingScreen> {
                               child: Text("Local"),
                             ),
                             Padding(
-                              padding: EdgeInsets.only(right: 150),
+                              padding: EdgeInsets.only(right: 140),
                               child: Text("Remote"),
                             ),
                           ],
@@ -360,9 +415,11 @@ class _MeetingScreenState extends State<MeetingScreen> {
                         /// Leave Button
                         SizedBox(
                           width: double.infinity,
+                          height: 50,
                           child: ElevatedButton(
                             style: ElevatedButton.styleFrom(
                               backgroundColor: dangerColor,
+
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(12),
                               ),
@@ -370,13 +427,13 @@ class _MeetingScreenState extends State<MeetingScreen> {
                             onPressed: () {
                               Navigator.pushReplacementNamed(context, '/home');
                             },
-                            child: const Text("Leave Room",
-                             style: TextStyle(
-                             
-                              fontSize: 18,
-                              fontWeight: FontWeight.w500,
-                            ),),
-                            
+                            child: const Text(
+                              "Leave Room",
+                              style: TextStyle(
+                                fontSize: 18,
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
                           ),
                         ),
                       ],
@@ -404,10 +461,20 @@ class _MeetingScreenState extends State<MeetingScreen> {
                 });
               },
             ),
+        
+                  /// FLOATING VOLUME PANEL
+          if (showVolumePanel)
+            Positioned(
+              right: 8,
+              top: MediaQuery.of(context).size.height * 0.35,
+              child: _volumePanel(),
+            ),
+
         ],
       ),
     );
   }
+
 
   Widget _mediaButton(String asset, bool isOn, VoidCallback onTap) {
     return GestureDetector(
@@ -423,19 +490,50 @@ class _MeetingScreenState extends State<MeetingScreen> {
     );
   }
 
-  Widget _speakerButton() {
-    return GestureDetector(
-      onTap: _openSpeakerControl,
-      child: Container(
-        padding: const EdgeInsets.all(14),
-        decoration: BoxDecoration(
-          color: const Color(0xFFE2E4FD),
-          borderRadius: BorderRadius.circular(12),
-        ),
-        child: Image.asset('assets/speaker.png', width: 20),
+
+Widget _speakerButton() {
+  return GestureDetector(
+    onTap: () {
+  setState(() => showVolumePanel = true);
+
+  Future.delayed(const Duration(seconds: 4), () {
+    if (mounted) {
+      setState(() => showVolumePanel = false);
+    }
+  });
+},
+
+    // onTap: () {
+    //   setState(() => showVolumePanel = !showVolumePanel);
+    // },
+    child: Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: const Color(0xFFE2E4FD),
+        borderRadius: BorderRadius.circular(12),
       ),
-    );
-  }
+      child: Image.asset('assets/speaker.png', width: 20),
+    ),
+  );
+}
+
+
+
+
+  // Widget _speakerButton() {
+  //   return GestureDetector(
+  //     onTap: _openSpeakerControl,
+  //     child: Container(
+  //       padding: const EdgeInsets.all(14),
+  //       decoration: BoxDecoration(
+  //         color: const Color(0xFFE2E4FD),
+  //         borderRadius: BorderRadius.circular(12),
+  //       ),
+  //       child: Image.asset('assets/speaker.png', width: 20),
+  //     ),
+  //   );
+  // }
+
 }
 
 class _SettingsOverlay extends StatelessWidget {
