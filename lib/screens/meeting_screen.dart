@@ -158,34 +158,7 @@ class _MeetingScreenState extends State<MeetingScreen> {
                     ],
                   ),
                   const SizedBox(height: 30),
-                  // /// HEADER
-                  // Row(
-                  //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  //   children: [
-                  //     Row(
-                  //       children: [
-                  //         Image.asset('assets/logo.png', width: 32),
-                  //         const SizedBox(width: 8),
-                  //         const Text(
-                  //           "\nUsFrame!",
-                  //           style: TextStyle(
-                  //             color: primaryColor,
-                  //             fontSize: 24,
-                  //             fontWeight: FontWeight.w600,
-                  //           ),
-                  //         )
-                  //       ],
-                  //     ),
-                  //     GestureDetector(
-                  //       onTap: () => setState(() => showSettings = true),
-                  //       child: CircleAvatar(
-                  //         backgroundColor: lightCard,
-                  //         child: Image.asset('assets/setting.png', width: 32),
-                  //       ),
-                  //     )
-                  //   ],
-                  // ),
-
+                 
                   /// LINK + QR ROW
                   Row(
                     children: [
@@ -228,20 +201,6 @@ class _MeetingScreenState extends State<MeetingScreen> {
                                 },
                               ),
 
-                              // /// COPY ICON
-                              // IconButton(
-                              //   icon: Image.asset('assets/copy.png', width: 22),
-                              //   onPressed: () {
-                              //     Clipboard.setData(
-                              //       ClipboardData(text: meetingLink),
-                              //     );
-                              //     ScaffoldMessenger.of(context).showSnackBar(
-                              //       const SnackBar(
-                              //         content: Text("Link copied"),
-                              //       ),
-                              //     );
-                              //   },
-                              // ),
                             ],
                           ),
                         ),
@@ -265,38 +224,6 @@ class _MeetingScreenState extends State<MeetingScreen> {
                   ),
 
                   const SizedBox(height: 28),
-
-                  // /// LINK BOX
-                  // Container(
-                  //   padding: const EdgeInsets.symmetric(horizontal: 12),
-                  //   decoration: BoxDecoration(
-                  //     borderRadius: BorderRadius.circular(12),
-                  //     border: Border.all(color: Colors.grey.shade400),
-                  //   ),
-                  //   child: Row(
-                  //     children: [
-                  //       Expanded(child: Text(meetingLink)),
-                  //       IconButton(
-                  //         icon: Image.asset('assets/copy.png', width: 22),
-                  //         onPressed: () {},
-                  //       ),
-                  //       GestureDetector(
-                  //         onTap: _openQR,
-                  //         child: Container(
-                  //           padding: const EdgeInsets.all(6),
-                  //           decoration: BoxDecoration(
-                  //             color: primaryColor,
-                  //             borderRadius: BorderRadius.circular(8),
-                  //           ),
-                  //           child: Image.asset('assets/qr.png', width: 22),
-                  //         ),
-                  //       ),
-                  //     ],
-                  //   ),
-                  // ),
-
-                  // const SizedBox(height: 28),
-
                   /// VIDEO AREA
                   Expanded(
                     child: Stack(
@@ -455,68 +382,6 @@ class _MeetingScreenState extends State<MeetingScreen> {
                       ],
                     ),
                   ),
-
-                  //                   /// FOOTER CONTROLS
-                  //                   Container(
-                  //                     padding: const EdgeInsets.all(10),
-                  //                     decoration: BoxDecoration(
-                  //                       color: lightCard,
-                  //                       borderRadius: BorderRadius.circular(16),
-                  //                     ),
-                  //                     child: Column(
-                  //                       children: [
-
-                  // Row(
-                  //   mainAxisAlignment: MainAxisAlignment.center,
-                  //   children: const [
-                  //     Text("Local"),
-                  //     SizedBox(width: 20), // control gap here
-                  //     Text("Remote"),
-                  //   ],
-                  // ),
-
-                  //                         // Row(
-                  //                         //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  //                         //   children: const [
-                  //                         //     Text("Local"),
-                  //                         //     Text("Remote"),
-                  //                         //   ],
-                  //                         // ),
-
-                  //                         const SizedBox(height: 12),
-
-                  //                         Row(
-                  //                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  //                           children: [
-                  //                             _mediaButton('assets/mic.png', micOn, () {
-                  //                               setState(() => micOn = !micOn);
-                  //                             }),
-                  //                             _mediaButton('assets/video.png', videoOn, () {
-                  //                               setState(() => videoOn = !videoOn);
-                  //                             }),
-                  //                             _speakerButton(),
-                  //                           ],
-                  //                         ),
-
-                  //                         const SizedBox(height: 6),
-
-                  //                         SizedBox(
-                  //                           width: double.infinity,
-                  //                           child: ElevatedButton(
-                  //                             style: ElevatedButton.styleFrom(
-                  //                               backgroundColor: dangerColor,
-                  //                               shape: RoundedRectangleBorder(
-                  //                                   borderRadius: BorderRadius.circular(12)),
-                  //                             ),
-                  //                             onPressed: () {
-                  //                               Navigator.pushReplacementNamed(context, '/home');
-                  //                             },
-                  //                             child: const Text("Leave Room"),
-                  //                           ),
-                  //                         )
-                  //                       ],
-                  //                     ),
-                  //                   )
                 ],
               ),
             ),
